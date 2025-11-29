@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For Hasini 💌</title>
+  <meta name="description" content="A soft & sweet little proposal page for Hasini from Rithul." />
+  <meta name="theme-color" content="#ffe6ef" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#fff7fb; --bg-2:#ffe6ef; --card:#ffffff; --ink:#3a2232;
+      --muted:#8b6b7a; --accent:#ff6b9a; --accent-2:#ffb7cd; --accent-3:#ffd7e5;
+      --r:24px; --shadow:0 14px 40px rgba(58,34,50,.10), 0 3px 10px rgba(58,34,50,.06);
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body {
+      font-family: Nunito, system-ui, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(1200px 800px at 10% -10%, var(--bg-2), transparent 60%),
+                  radial-gradient(1000px 700px at 110% 0%, rgba(255,107,154,.10), transparent 40%),
+                  linear-gradient(180deg, var(--bg), var(--bg));
+    }
+    header {
+      max-width: 1100px; margin: 0 auto; padding: 26px 18px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; gap: 12px; align-items: center; font-weight: 800; }
+    .brand .script { font-family: "Dancing Script", cursive; font-size: clamp(24px, 5vw, 40px); }
+    .heart-logo { width: 34px; height: 34px; color: var(--accent); }
+
+    main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+    .card { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); }
+
+    .hero { text-align:center; padding: 28px; position: relative; overflow:hidden; }
+    .hero h1 { font-family: "Dancing Script", cursive; font-size: clamp(32px, 7vw, 64px); margin-bottom: 10px; }
+    .hero p { color: var(--muted); font-size: clamp(14px, 2.6vw, 18px); }
+
+    .cta { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; padding:16px; }
+    .btn { border:none; border-radius:999px; padding:14px 22px; font-weight:800; cursor:pointer; box-shadow:var(--shadow); transition: transform 0.15s ease; }
+    .btn-primary { background:var(--accent); color:#fff; }
+    .btn-primary:hover { transform:scale(1.05); }
+    .btn-ghost { background:transparent; color:var(--ink); border:2px solid rgba(0,0,0,.06); }
+
+    .message { padding:20px; font-size:18px; line-height:1.6; }
+    .hidden { display:none; }
+
+    footer { text-align:center; color:var(--muted); padding:30px 10px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg class="heart-logo" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-6.716-4.243-9.192-8.27C.804 9.652 2.138 6 5.5 6c1.86 0 3.09 1.02 3.984 2.21C10.378 7.02 11.61 6 13.468 6c3.362 0 4.696 3.652 2.692 6.73C18.716 16.757 12 21 12 21z"/></svg>
+      <span class="script">For Hasini 💖</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="card hero">
+      <h1>Hasini, will you go out with me?</h1>
+      <p>I’ve been excited (and a little nervous) to ask you this…</p>
+      <div class="cta">
+        <button class="btn btn-primary" id="yesBtn">Yes! 💗</button>
+        <button class="btn btn-ghost" id="notYetBtn">Maybe later…</button>
+      </div>
+    </section>
+
+    <section class="card message hidden" id="yesMessage">
+      <h2>Yay! 🌟</h2>
+      <p>Thank you for saying yes — you just made my day. How about <strong>coffee this Saturday at 4:00 PM</strong>?  
+      If another time works better for you, tell me and I’ll adjust. Can’t wait, Hasini. 💞</p>
+    </section>
+
+    <section class="card message hidden" id="laterMessage">
+      <h2>All good 💫</h2>
+      <p>No pressure at all. I value you and your comfort first. If or when you’d like to grab a coffee or a walk, I’d love that — at your pace. 🌿</p>
+    </section>
+
+    <footer>
+      Made with care by <strong>Rithul</strong> 💕 • <span id="today"></span>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('today').textContent = new Date().toLocaleDateString(undefined, {
+      year:'numeric', month:'long', day:'numeric'
+    });
+
+    const yesBtn = document.getElementById('yesBtn');
+    const notYetBtn = document.getElementById('notYetBtn');
+    const yesMsg = document.getElementById('yesMessage');
+    const laterMsg = document.getElementById('laterMessage');
+
+    yesBtn.addEventListener('click', () => {
+      yesMsg.classList.remove('hidden');
+      laterMsg.classList.add('hidden');
+      yesBtn.disabled = true;
+      notYetBtn.disabled = true;
+      confetti();
+    });
+
+    notYetBtn.addEventListener('click', () => {
+      laterMsg.classList.remove('hidden');
+      yesMsg.classList.add('hidden');
+    });
+
+    // simple confetti animation
+    function confetti() {
+      const cvs = document.createElement('canvas');
+      cvs.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:55';
+      document.body.appendChild(cvs);
+      const ctx = cvs.getContext('2d');
+      const DPR = Math.max(1, devicePixelRatio || 1);
+      cvs.width = innerWidth * DPR;
+      cvs.height = innerHeight * DPR;
+
+      const pieces = Array.from({length:120}, () => ({
+        x: Math.random() * cvs.width,
+        y: -20 * DPR,
+        r: 4 + Math.random() * 6,
+        v: (2 + Math.random() * 3) * DPR,
+        c: `hsl(${Math.floor(Math.random() * 360)},90%,65%)`
+      }));
+
+      function frame() {
+        ctx.clearRect(0, 0, cvs.width, cvs.height);
+        pieces.forEach(p => {
+          p.y += p.v;
+          ctx.fillStyle = p.c;
+          ctx.fillRect(p.x, p.y, p.r, p.r);
+        });
+        if (pieces.some(p => p.y < cvs.height + 40 * DPR)) requestAnimationFrame(frame);
+        else cvs.remove();
+      }
+      requestAnimationFrame(frame);
+    }
+  </script>
+</body>
+</html>
